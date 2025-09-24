@@ -1,0 +1,34 @@
+<button mat-button [matMenuTriggerFor]="alap">
+  <div class="valign-center">
+    <span>Alapadatok</span>
+    <i class="material-icons">arrow_drop_down</i>
+  </div></button>
+<button mat-button [matMenuTriggerFor]="koltsegek">
+  <div class="valign-center">
+    <span>Költségek</span>
+    <i class="material-icons">arrow_drop_down</i>
+  </div>
+</button>
+<button mat-button [matMenuTriggerFor]="kimutat">
+  <div class="valign-center">
+    <span>Kimutatások</span>
+    <i class="material-icons">arrow_drop_down</i>
+  </div></button>
+<mat-menu #alap="matMenu">
+  <button mat-menu-item routerLink="/basicDataEditor/category">Kategória</button>
+  <button mat-menu-item routerLink="/basicDataEditor/unitOfquantity">Mennyiségi egység</button>
+  <button mat-menu-item routerLink="/basicDataEditor/currency">Pénznem</button>
+  <button mat-menu-item routerLink="/item">Tétel</button>
+</mat-menu>
+<mat-menu #koltsegek="matMenu">
+  <button mat-menu-item>Kiadás</button>
+  <button mat-menu-item>Bevétel</button>
+</mat-menu>
+<mat-menu #kimutat="matMenu">
+  <button mat-menu-item>Napi</button>
+  <button mat-menu-item>Heti</button>
+  <button mat-menu-item>Havi</button>
+  <button mat-menu-item>Éves</button>
+</mat-menu>
+
+

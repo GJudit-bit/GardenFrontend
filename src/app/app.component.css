@@ -1,0 +1,12 @@
+.error{
+  color:red;
+  font-size: 0.6rem
+}
+
+.field-error, input.ng-invalid.ng-dirty{
+  border:0.1rem solid red;
+}
+
+.active {
+  font-weight: bold;
+}

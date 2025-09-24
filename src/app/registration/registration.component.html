@@ -1,0 +1,43 @@
+<h1>Regisztráció</h1>
+
+<form [formGroup]="form" #signupForm="ngForm" (ngSubmit)="submit(signupForm)">
+  <div>Felhasználó név</div>
+  <input type="text" formControlName="name"
+  [ngClass]="signupForm.submitted && name?.invalid ? 'error-field' : ''">
+  <div class='error' *ngIf="(name?.touched || name?.dirty || signupForm.submitted) && !name?.valid">
+    <div *ngIf="name?.errors?.['required']">Név megadása kötelező</div>
+    <div *ngIf="name?.errors?.['minlength']">A név minimum 8 karakter hosszú kell, hogy legyen</div>
+    <div *ngIf="name?.errors?.['maxlength']">A név hossza maximum 30 karakter lehet</div>
+  </div>
+
+
+  <div>Jelszó</div>
+  <input type="text" formControlName="password"
+  [ngClass]="signupForm.submitted && password?.invalid ? 'error-field' : ''">
+  <div class='error' *ngIf="(password?.touched || password?.dirty || signupForm.submitted) && !password?.valid">
+    <div *ngIf="password?.errors?.['required']">Jelszó megadása kötelező</div>
+    <div *ngIf="password?.errors?.['minLength']">Jelszó hossza minimum 8 karakter kell, hogy legyen.</div>
+    <div *ngIf="password?.errors?.['pattern']">A jelszó minimum 8 karakter hosszú kell hogy  legyen, 1 nagzbetűt, 1 kisbetűt és 1 számot kell, hogy tartalmazzon.</div>
+  </div>
+
+  <pre>{{form.value | json}}</pre>
+  <div>Name touched: {{ name?.touched }}</div>
+  <div>Name dirty: {{ name?.dirty }}</div>
+  <div>Name valid: {{ name?.valid }}</div>
+
+  <div>password touched: {{ password?.touched }}</div>
+  <div>password dirty: {{ password?.dirty }}</div>
+  <div>password valid: {{ password?.valid }}</div>
+
+
+  <div>signupForm.submitted: {{ signupForm.submitted }}</div>
+
+  <input type="submit" value="Regisztráció">
+  <div>Signup submitted: {{ signupForm.submitted }}</div>
+
+</form>
+
+
+
+
+

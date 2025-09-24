@@ -1,0 +1,43 @@
+<h1>Bejelentkezés</h1>
+<form [formGroup]="form" #signupForm="ngForm" (ngSubmit)="submit(signupForm)">
+  <div>Felhasználó név</div>
+  <input type="text" formControlName="name"
+  [ngClass]="signupForm.submitted && name?.invalid ? 'error-field' : ''">
+  <div class='error' *ngIf="(name?.touched || name?.dirty || signupForm.submitted) && !name?.valid">
+    <div *ngIf="name?.errors?.['required']">Név megadása kötelező</div>
+  </div>
+
+<div class="form-group">
+   <label for="category">Kategória:</label>
+      <select formControlName="category" class="form-control">
+         <option disabled>Válassz kategóriát</option>
+         <option>-- Kategória --</option>
+         <option *ngFor="let category of categoryList">{{category}}</option>
+       </select>
+    <label for="unitOfQuantity">Mennyiségi egység:</label>
+      <select formControlName="unitOfQuantity" class="form-control">
+         <option disabled>Válassz mennyiségi egységet</option>
+         <option>--Mennyiségi egység --</option>
+         <option *ngFor="let unit of unitOfQuantityList">{{unit}}</option>
+      </select>
+</div>
+
+  <input type="submit" value="Mentés">
+  <input class="button-delete" type="button" value="Törlés" (click)="deleteItem()" disabled="{{buttonDisabled}}">
+
+    <table class="table">
+      <tr>
+        <th> Azonosító</th>
+        <th>Név</th>
+        <th>Kategória</th>
+        <th>Mennyiségi egység</th>
+    </tr>
+        <tr *ngFor="let data of datas; let i = index" (click)="setClickedRow(data)">
+          <td>{{data.id}}</td>
+          <td>{{data.name}}</td>
+          <td>{{data.category.name}}</td>
+          <td>{{data.unitOfQuantity.name}}</td>
+      </tr>
+    </table>
+</form>
+

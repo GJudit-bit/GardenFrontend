@@ -1,0 +1,29 @@
+<h1>Alapadat szerkesztés: {{type}}</h1>
+<div class="form">
+<form class="form" [formGroup]="form" #basicDataForm="ngForm" (ngSubmit)="submit(basicDataForm)">
+  <div class="label">Név:</div>
+  <input type="text" formControlName="name" name="name"
+  [ngClass]="basicDataForm.submitted && name?.invalid ? 'error-field' : 'text'">
+  <div class='error' *ngIf="(name?.touched || name?.dirty || basicDataForm.submitted) && !name?.valid">
+    <div *ngIf="name?.errors?.['required']">Név megadása kötelező</div>
+  </div>
+  <input class="button-save" type="submit" value="Mentés">
+  <input class="button-delete" type="button" value="Törlés" (click)="deleteItem()" disabled="{{buttonDisabled}}">
+    <table class="table">
+      <tr>
+        <th> Azonosító</th>
+        <th>Név</th>
+    </tr>
+        <tr *ngFor="let data of datas; let i = index" (click)="setClickedRow(data.id, data.name)">
+          <td>{{data.id}}</td>
+          <td>{{data.name}}</td>
+      </tr>
+    </table>
+</form>
+</div>
+
+
+
+
+
+
